@@ -1,0 +1,8 @@
+model,checkpoint_sha256,test_accuracy,test_macro_f1,test_macro_recall,test_macro_precision,inference_seconds,test_scored
+reference_cap50,11c863712f239e0d...,0.94,0.9406,0.9408,0.9428,5.51,yes
+image_cap10,49cb59dcb31b2521...,0.8493,0.8504,0.8513,0.852,5.511,yes
+image_cap25,839f0249840cb2e3...,0.9293,0.9302,0.9303,0.9328,5.943,yes
+image_cap50_cbam,c32a3f0a48f427e3...,0.94,0.9405,0.9408,0.9421,7.291,yes
+profile_cnn,9a5e917fa5104358...,0.6693,0.6605,0.6693,0.6838,0.952,yes
+hsv_lbp_rf_baseline,N/A (sklearn RF ...,0.9053,0.9049,0.9053,0.9078,0.523,yes
+fusion_w0,N/A (Probability...,0.94,0.9406,0.9408,0.9428,0.001,yes

@@ -1,0 +1,7 @@
+contrast,mean_difference,ci95_diff_lo,ci95_diff_hi,significantly_different
+image_cap10 vs reference_cap50,-0.09,-0.1158,-0.0658,True
+image_cap25 vs reference_cap50,-0.0106,-0.0263,0.0053,False
+image_cap50_cbam vs reference_cap50,0.0002,-0.0132,0.0132,False
+profile_cnn vs reference_cap50,-0.2723,-0.3092,-0.2355,True
+hsv_lbp_rf_baseline vs reference_cap50,-0.0357,-0.0601,-0.0118,True
+fusion_w0 vs reference_cap50,0.0,0.0,0.0,False

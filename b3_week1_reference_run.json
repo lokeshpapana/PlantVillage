@@ -1,0 +1,7 @@
+{
+    "elapsed_wall_seconds": 0.3013889789581299,
+    "cpu_seconds": 0.0,
+    "epochs_completed": 3,
+    "peak_ram_mb": 241.078125,
+    "stopping_reason": "Readiness benchmark complete"
+}

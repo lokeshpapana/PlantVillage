@@ -1,0 +1,43 @@
+# ====================================================================
+# Git Ignore Configuration - Team 15 (Card B3, 22AIE304 Deep Learning)
+# ====================================================================
+
+# Raw PlantVillage image dataset (nested git repository, 54,305 images, 850 MB)
+PlantVillage-Dataset/
+
+# Pre-modification timestamped backups
+backups/
+
+# Redundant mirror of accepted Week 1/2 submission
+uploading_files/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE and OS metadata
+.vscode/
+.idea/
+.cursor/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / scratch backup files
+*.bak
+*.bak2
+*.orig
+scratch/
+test.pdf
+
+# Submission zip archive and external post-freeze manifest
+team15.zip
+TEAM15_SUBMISSION_MANIFEST.md

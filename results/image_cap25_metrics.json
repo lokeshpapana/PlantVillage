@@ -1,0 +1,368 @@
+{
+  "experiment_id": "image_cap25",
+  "config": {
+    "model": "MobileNetV2 (frozen backbone + 19-class head)",
+    "cap": 25,
+    "seed": 22,
+    "img_size": 128,
+    "batch_size": 32,
+    "lr": 0.001,
+    "max_epochs": 30,
+    "early_stopping": 5
+  },
+  "hardware": {
+    "platform": "Linux-6.19.10-300.fc44.x86_64-x86_64-with-glibc2.43",
+    "cpu_model": "",
+    "cpu_cores": 12,
+    "ram_total_gb": 7.42,
+    "torch_version": "2.15.0+cpu",
+    "device": "cpu"
+  },
+  "params": {
+    "total": 2248211,
+    "trainable": 24339
+  },
+  "training": {
+    "elapsed_wall_seconds": 527.438,
+    "elapsed_wall_minutes": 8.79,
+    "cpu_time_seconds": 2573.979,
+    "epochs_completed": 30,
+    "total_gradient_steps": 900,
+    "stopped_by": "30 epochs",
+    "best_val_loss": 0.276254
+  },
+  "peak_memory_mb": {
+    "peak_rss_main_process": 773.4,
+    "peak_tracemalloc_pyheap": 0.65
+  },
+  "inference_pass": {
+    "test_images": 750,
+    "elapsed_seconds": 8.068,
+    "labels_examined": false,
+    "note": "timed unscored inference pass over test partition per Annex D0"
+  },
+  "validation_metrics": {
+    "accuracy": 0.9182,
+    "macro_f1": 0.9171,
+    "macro_recall": 0.9182,
+    "macro_precision": 0.9204
+  },
+  "per_class": [
+    {
+      "class": "Apple___Apple_scab",
+      "precision": 0.7838,
+      "recall": 0.9062,
+      "f1": 0.8406,
+      "support": 32
+    },
+    {
+      "class": "Apple___healthy",
+      "precision": 1.0,
+      "recall": 0.85,
+      "f1": 0.9189,
+      "support": 40
+    },
+    {
+      "class": "Blueberry___healthy",
+      "precision": 0.8444,
+      "recall": 0.95,
+      "f1": 0.8941,
+      "support": 40
+    },
+    {
+      "class": "Cherry_(including_sour)___healthy",
+      "precision": 0.9189,
+      "recall": 0.9444,
+      "f1": 0.9315,
+      "support": 36
+    },
+    {
+      "class": "Grape___Black_rot",
+      "precision": 0.973,
+      "recall": 0.9,
+      "f1": 0.9351,
+      "support": 40
+    },
+    {
+      "class": "Grape___Esca_(Black_Measles)",
+      "precision": 0.9286,
+      "recall": 0.975,
+      "f1": 0.9512,
+      "support": 40
+    },
+    {
+      "class": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "precision": 0.9524,
+      "recall": 1.0,
+      "f1": 0.9756,
+      "support": 40
+    },
+    {
+      "class": "Orange___Haunglongbing_(Citrus_greening)",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 40
+    },
+    {
+      "class": "Peach___Bacterial_spot",
+      "precision": 0.9459,
+      "recall": 0.875,
+      "f1": 0.9091,
+      "support": 40
+    },
+    {
+      "class": "Pepper,_bell___Bacterial_spot",
+      "precision": 0.8864,
+      "recall": 0.975,
+      "f1": 0.9286,
+      "support": 40
+    },
+    {
+      "class": "Pepper,_bell___healthy",
+      "precision": 0.9024,
+      "recall": 0.925,
+      "f1": 0.9136,
+      "support": 40
+    },
+    {
+      "class": "Potato___Early_blight",
+      "precision": 0.8478,
+      "recall": 0.975,
+      "f1": 0.907,
+      "support": 40
+    },
+    {
+      "class": "Potato___Late_blight",
+      "precision": 0.9268,
+      "recall": 0.95,
+      "f1": 0.9383,
+      "support": 40
+    },
+    {
+      "class": "Soybean___healthy",
+      "precision": 0.9756,
+      "recall": 1.0,
+      "f1": 0.9877,
+      "support": 40
+    },
+    {
+      "class": "Strawberry___healthy",
+      "precision": 0.9722,
+      "recall": 0.9211,
+      "f1": 0.9459,
+      "support": 38
+    },
+    {
+      "class": "Tomato___Bacterial_spot",
+      "precision": 0.9143,
+      "recall": 0.8,
+      "f1": 0.8533,
+      "support": 40
+    },
+    {
+      "class": "Tomato___Early_blight",
+      "precision": 0.8049,
+      "recall": 0.825,
+      "f1": 0.8148,
+      "support": 40
+    },
+    {
+      "class": "Tomato___Leaf_Mold",
+      "precision": 0.9355,
+      "recall": 0.725,
+      "f1": 0.8169,
+      "support": 40
+    },
+    {
+      "class": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "precision": 0.9744,
+      "recall": 0.95,
+      "f1": 0.962,
+      "support": 40
+    }
+  ],
+  "epoch_logs": [
+    {
+      "epoch": 1,
+      "train_loss": 2.089832,
+      "val_loss": 1.262354,
+      "epoch_seconds": 19.59
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.830556,
+      "val_loss": 0.754867,
+      "epoch_seconds": 35.3
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.540814,
+      "val_loss": 0.614296,
+      "epoch_seconds": 51.77
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.40049,
+      "val_loss": 0.531169,
+      "epoch_seconds": 67.85
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.330538,
+      "val_loss": 0.476405,
+      "epoch_seconds": 83.88
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.256719,
+      "val_loss": 0.449165,
+      "epoch_seconds": 99.86
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.206153,
+      "val_loss": 0.407856,
+      "epoch_seconds": 116.73
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.182668,
+      "val_loss": 0.406609,
+      "epoch_seconds": 137.65
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.175138,
+      "val_loss": 0.39397,
+      "epoch_seconds": 158.21
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.14925,
+      "val_loss": 0.375881,
+      "epoch_seconds": 178.93
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.155844,
+      "val_loss": 0.355826,
+      "epoch_seconds": 198.27
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.125726,
+      "val_loss": 0.347715,
+      "epoch_seconds": 215.18
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.120321,
+      "val_loss": 0.344117,
+      "epoch_seconds": 232.19
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.109082,
+      "val_loss": 0.324176,
+      "epoch_seconds": 249.67
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.096396,
+      "val_loss": 0.332833,
+      "epoch_seconds": 267.52
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.084229,
+      "val_loss": 0.307259,
+      "epoch_seconds": 283.89
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.09757,
+      "val_loss": 0.327137,
+      "epoch_seconds": 300.48
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.096008,
+      "val_loss": 0.312582,
+      "epoch_seconds": 319.17
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.092761,
+      "val_loss": 0.306538,
+      "epoch_seconds": 336.17
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.075574,
+      "val_loss": 0.306979,
+      "epoch_seconds": 351.8
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.066781,
+      "val_loss": 0.307592,
+      "epoch_seconds": 367.64
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.062524,
+      "val_loss": 0.295034,
+      "epoch_seconds": 383.45
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.056416,
+      "val_loss": 0.298364,
+      "epoch_seconds": 399.01
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.064183,
+      "val_loss": 0.305346,
+      "epoch_seconds": 417.67
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.067311,
+      "val_loss": 0.301685,
+      "epoch_seconds": 437.74
+    },
+    {
+      "epoch": 26,
+      "train_loss": 0.056582,
+      "val_loss": 0.302479,
+      "epoch_seconds": 458.73
+    },
+    {
+      "epoch": 27,
+      "train_loss": 0.059119,
+      "val_loss": 0.282765,
+      "epoch_seconds": 476.74
+    },
+    {
+      "epoch": 28,
+      "train_loss": 0.04625,
+      "val_loss": 0.289136,
+      "epoch_seconds": 495.09
+    },
+    {
+      "epoch": 29,
+      "train_loss": 0.045695,
+      "val_loss": 0.300876,
+      "epoch_seconds": 511.39
+    },
+    {
+      "epoch": 30,
+      "train_loss": 0.04047,
+      "val_loss": 0.276254,
+      "epoch_seconds": 527.39
+    }
+  ],
+  "note": "Model image_cap25 trained on cap25 train; val metrics reported; test partition frozen."
+}

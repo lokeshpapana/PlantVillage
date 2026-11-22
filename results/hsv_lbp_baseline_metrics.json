@@ -1,0 +1,243 @@
+{
+  "experiment_id": "hsv_lbp_rf_baseline",
+  "config": {
+    "features": "HSV joint 8x8x8 (512-D) + uniform LBP P=8 R=1 (10-D) = 522-D",
+    "classifier": "RandomForest",
+    "n_estimators": 200,
+    "seed": 22,
+    "depth_choices": [
+      "10",
+      "20",
+      "unrestricted"
+    ],
+    "depth_selection": "validation macro-F1 (argmax; ties -> first)",
+    "split": "cap50",
+    "train_images": 1899,
+    "val_images": 746,
+    "test_images": 750,
+    "img_resize": 128,
+    "feature_scaling": "none (L1-normalised histograms)",
+    "fit_on": "train only"
+  },
+  "selected_depth": "unrestricted",
+  "all_depths_val": {
+    "10": {
+      "val_macro_f1": 0.8844,
+      "val_macro_recall": 0.8861,
+      "val_accuracy": 0.8874
+    },
+    "20": {
+      "val_macro_f1": 0.9037,
+      "val_macro_recall": 0.905,
+      "val_accuracy": 0.9062
+    },
+    "None": {
+      "val_macro_f1": 0.908,
+      "val_macro_recall": 0.9094,
+      "val_accuracy": 0.9102
+    }
+  },
+  "validation_metrics": {
+    "accuracy": 0.9102,
+    "macro_f1": 0.908,
+    "macro_recall": 0.9094,
+    "macro_precision": 0.9112
+  },
+  "per_class": [
+    {
+      "class": "Apple___Apple_scab",
+      "precision": 0.9259,
+      "recall": 0.7812,
+      "f1": 0.8475,
+      "val_image_support": 32,
+      "val_image_count": 32,
+      "val_leaf_group_count": 16
+    },
+    {
+      "class": "Apple___healthy",
+      "precision": 0.8919,
+      "recall": 0.825,
+      "f1": 0.8571,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 20
+    },
+    {
+      "class": "Blueberry___healthy",
+      "precision": 0.9024,
+      "recall": 0.925,
+      "f1": 0.9136,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 20
+    },
+    {
+      "class": "Cherry_(including_sour)___healthy",
+      "precision": 0.9211,
+      "recall": 0.9722,
+      "f1": 0.9459,
+      "val_image_support": 36,
+      "val_image_count": 36,
+      "val_leaf_group_count": 18
+    },
+    {
+      "class": "Grape___Black_rot",
+      "precision": 0.9268,
+      "recall": 0.95,
+      "f1": 0.9383,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 20
+    },
+    {
+      "class": "Grape___Esca_(Black_Measles)",
+      "precision": 0.975,
+      "recall": 0.975,
+      "f1": 0.975,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 20
+    },
+    {
+      "class": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "precision": 0.8667,
+      "recall": 0.975,
+      "f1": 0.9176,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 20
+    },
+    {
+      "class": "Orange___Haunglongbing_(Citrus_greening)",
+      "precision": 0.8696,
+      "recall": 1.0,
+      "f1": 0.9302,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 20
+    },
+    {
+      "class": "Peach___Bacterial_spot",
+      "precision": 0.8966,
+      "recall": 0.65,
+      "f1": 0.7536,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 20
+    },
+    {
+      "class": "Pepper,_bell___Bacterial_spot",
+      "precision": 0.9268,
+      "recall": 0.95,
+      "f1": 0.9383,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 20
+    },
+    {
+      "class": "Pepper,_bell___healthy",
+      "precision": 0.8718,
+      "recall": 0.85,
+      "f1": 0.8608,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 20
+    },
+    {
+      "class": "Potato___Early_blight",
+      "precision": 0.975,
+      "recall": 0.975,
+      "f1": 0.975,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 20
+    },
+    {
+      "class": "Potato___Late_blight",
+      "precision": 0.8372,
+      "recall": 0.9,
+      "f1": 0.8675,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 20
+    },
+    {
+      "class": "Soybean___healthy",
+      "precision": 0.9048,
+      "recall": 0.95,
+      "f1": 0.9268,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 20
+    },
+    {
+      "class": "Strawberry___healthy",
+      "precision": 0.9268,
+      "recall": 1.0,
+      "f1": 0.962,
+      "val_image_support": 38,
+      "val_image_count": 38,
+      "val_leaf_group_count": 19
+    },
+    {
+      "class": "Tomato___Bacterial_spot",
+      "precision": 0.875,
+      "recall": 0.875,
+      "f1": 0.875,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 20
+    },
+    {
+      "class": "Tomato___Early_blight",
+      "precision": 0.9429,
+      "recall": 0.825,
+      "f1": 0.88,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 20
+    },
+    {
+      "class": "Tomato___Leaf_Mold",
+      "precision": 0.975,
+      "recall": 0.975,
+      "f1": 0.975,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 20
+    },
+    {
+      "class": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "precision": 0.9024,
+      "recall": 0.925,
+      "f1": 0.9136,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 20
+    }
+  ],
+  "elapsed_seconds": {
+    "feature_extraction_total": 6.49,
+    "feature_extraction_train": 3.62,
+    "feature_extraction_val": 1.42,
+    "feature_extraction_test": 1.45,
+    "depth_selection_3_fits": 1.81,
+    "final_fit": 0.55,
+    "val_inference": 0.15,
+    "classical_total": 9.0
+  },
+  "classical_allowance_min": 60,
+  "versions": {
+    "python": "3.14.3",
+    "numpy": "2.4.6",
+    "scikit_learn": "1.9.1",
+    "pillow": "12.1.0"
+  },
+  "hardware": {
+    "cpu_model": "",
+    "cpu_cores": 12,
+    "os": "Linux-6.19.10-300.fc44.x86_64-x86_64-with-glibc2.43",
+    "gpu": "None (CPU only)"
+  },
+  "note": "Depth selected on validation macro-F1 (Annex D0). Validation metrics reported; TEST not scored (frozen until results freeze 13 Nov 2026)."
+}

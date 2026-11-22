@@ -1,0 +1,12 @@
+metric,value
+partition_used,validation (test NOT scored)
+n_draws_measured,100
+elapsed_seconds,0.0398
+throughput_draws_per_second,2511.36
+samples_per_draw_avg,39.3
+peak_rss_mb,41.9
+projected_1000_draws_seconds,0.398
+mean_macro_recall_100draws,0.9331
+ci95_macro_recall_100draws_lo,0.9096
+ci95_macro_recall_100draws_hi,0.9518
+seed,22

@@ -1,0 +1,9 @@
+{
+    "os": "Windows 10",
+    "python_version": "3.11.9",
+    "cpu_cores": 12,
+    "ram_gb": 7.68,
+    "torch_version": "2.14.0+cpu",
+    "gpu_available": false,
+    "gpu_name": "None"
+}

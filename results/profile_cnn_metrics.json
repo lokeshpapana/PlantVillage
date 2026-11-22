@@ -1,0 +1,468 @@
+{
+  "experiment_id": "profile_cnn",
+  "config": {
+    "model": "1-D profile CNN (Conv1d-ReLU-MaxPool x3 + Linear19)",
+    "representation": "per-channel mean-intensity profile along horizontal axis (3,128) = 384-pt",
+    "cap": 50,
+    "train_images": 1899,
+    "val_images": 746,
+    "test_images": 750,
+    "profile_length": 128,
+    "batch_size": 32,
+    "lr": 0.001,
+    "seed": 22,
+    "normalization": "per-channel mean/std from TRAIN only",
+    "optimizer": "Adam",
+    "max_epochs": 30,
+    "wall_limit_min": 30,
+    "early_stop": 5
+  },
+  "hardware": {
+    "cpu_model": "",
+    "cpu_cores": 12,
+    "os": "Linux-6.19.10-300.fc44.x86_64-x86_64-with-glibc2.43",
+    "gpu": "None (CPU only)",
+    "torch_version": "2.15.0+cpu",
+    "seed": 22
+  },
+  "params": {
+    "total": 130323,
+    "trainable": 130323,
+    "param_cap": 250000
+  },
+  "training": {
+    "elapsed_wall_seconds": 65.123,
+    "elapsed_wall_minutes": 1.09,
+    "cpu_time_seconds": 119.184,
+    "epochs_completed": 18,
+    "total_gradient_steps": 1080,
+    "stopped_by": "early stopping (5 non-improving val checks, epoch 18)",
+    "best_val_loss": 0.969787
+  },
+  "peak_memory_mb": {
+    "peak_rss_main_process": 379.3,
+    "python_heap": 0.5
+  },
+  "inference_pass": {
+    "n_test_images": 750,
+    "elapsed_seconds": 0.744,
+    "labels_examined": false
+  },
+  "validation_metrics": {
+    "accuracy": 0.7064,
+    "macro_f1": 0.7058,
+    "macro_recall": 0.7069,
+    "macro_precision": 0.7278
+  },
+  "per_class": [
+    {
+      "class": "Apple___Apple_scab",
+      "precision": 0.7188,
+      "recall": 0.7188,
+      "f1": 0.7188,
+      "val_image_support": 32,
+      "val_image_count": 32,
+      "val_leaf_group_count": 32
+    },
+    {
+      "class": "Apple___healthy",
+      "precision": 0.6923,
+      "recall": 0.45,
+      "f1": 0.5455,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 40
+    },
+    {
+      "class": "Blueberry___healthy",
+      "precision": 0.7273,
+      "recall": 0.8,
+      "f1": 0.7619,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 40
+    },
+    {
+      "class": "Cherry_(including_sour)___healthy",
+      "precision": 0.9583,
+      "recall": 0.6389,
+      "f1": 0.7667,
+      "val_image_support": 36,
+      "val_image_count": 36,
+      "val_leaf_group_count": 36
+    },
+    {
+      "class": "Grape___Black_rot",
+      "precision": 0.7308,
+      "recall": 0.475,
+      "f1": 0.5758,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 40
+    },
+    {
+      "class": "Grape___Esca_(Black_Measles)",
+      "precision": 0.5238,
+      "recall": 0.825,
+      "f1": 0.6408,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 40
+    },
+    {
+      "class": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "precision": 0.9048,
+      "recall": 0.95,
+      "f1": 0.9268,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 40
+    },
+    {
+      "class": "Orange___Haunglongbing_(Citrus_greening)",
+      "precision": 0.7857,
+      "recall": 0.825,
+      "f1": 0.8049,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 40
+    },
+    {
+      "class": "Peach___Bacterial_spot",
+      "precision": 0.8333,
+      "recall": 0.625,
+      "f1": 0.7143,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 40
+    },
+    {
+      "class": "Pepper,_bell___Bacterial_spot",
+      "precision": 0.4737,
+      "recall": 0.45,
+      "f1": 0.4615,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 40
+    },
+    {
+      "class": "Pepper,_bell___healthy",
+      "precision": 0.6078,
+      "recall": 0.775,
+      "f1": 0.6813,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 40
+    },
+    {
+      "class": "Potato___Early_blight",
+      "precision": 0.7347,
+      "recall": 0.9,
+      "f1": 0.809,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 40
+    },
+    {
+      "class": "Potato___Late_blight",
+      "precision": 0.6452,
+      "recall": 0.5,
+      "f1": 0.5634,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 40
+    },
+    {
+      "class": "Soybean___healthy",
+      "precision": 0.8,
+      "recall": 0.7,
+      "f1": 0.7467,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 40
+    },
+    {
+      "class": "Strawberry___healthy",
+      "precision": 0.8409,
+      "recall": 0.9737,
+      "f1": 0.9024,
+      "val_image_support": 38,
+      "val_image_count": 38,
+      "val_leaf_group_count": 38
+    },
+    {
+      "class": "Tomato___Bacterial_spot",
+      "precision": 0.9643,
+      "recall": 0.675,
+      "f1": 0.7941,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 40
+    },
+    {
+      "class": "Tomato___Early_blight",
+      "precision": 0.5,
+      "recall": 0.725,
+      "f1": 0.5918,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 40
+    },
+    {
+      "class": "Tomato___Leaf_Mold",
+      "precision": 0.5909,
+      "recall": 0.65,
+      "f1": 0.619,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 40
+    },
+    {
+      "class": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "precision": 0.7949,
+      "recall": 0.775,
+      "f1": 0.7848,
+      "val_image_support": 40,
+      "val_image_count": 40,
+      "val_leaf_group_count": 40
+    }
+  ],
+  "misclassified_examples": {
+    "Apple___Apple_scab": [
+      "raw/color/Apple___Apple_scab/258ce9eb-2b67-475b-b09c-0bc83b0987f1___FREC_Scab 3033.JPG",
+      "raw/color/Apple___Apple_scab/32550bbb-cdf1-4805-8167-27dc5a8e87d2___FREC_Scab 3195.JPG",
+      "raw/color/Apple___Apple_scab/63a29431-0e93-4e5d-b28d-3956edd10d01___FREC_Scab 3197.JPG",
+      "raw/color/Apple___Apple_scab/474cf33e-0289-4014-bb8a-8004b87b471b___FREC_Scab 3425.JPG",
+      "raw/color/Apple___Apple_scab/8632c6b9-84e1-4779-9294-71548ff838e5___FREC_Scab 3423.JPG"
+    ],
+    "Apple___healthy": [
+      "raw/color/Apple___healthy/4c4358f8-03ad-4d68-be74-d769ab728ef1___RS_HL 5921.JPG",
+      "raw/color/Apple___healthy/09074cd1-a3f0-4d64-97d9-16919451bd58___RS_HL 6258.JPG",
+      "raw/color/Apple___healthy/0d3fa72f-0441-45e8-b30f-a83904f48f99___RS_HL 6261.JPG",
+      "raw/color/Apple___healthy/33c721c9-aa91-4173-8695-916b61852017___RS_HL 7816.JPG",
+      "raw/color/Apple___healthy/1a1937a5-c204-4bde-8f70-58b619125c88___RS_HL 7722.JPG"
+    ],
+    "Blueberry___healthy": [
+      "raw/color/Blueberry___healthy/0d7d3829-d9be-44c4-8407-ff13b52f5c43___RS_HL 5098.JPG",
+      "raw/color/Blueberry___healthy/0db48db7-bbff-4b44-9bad-717610f2e10c___RS_HL 2407.JPG",
+      "raw/color/Blueberry___healthy/2588948e-b738-4e61-8402-1d68066224a8___RS_HL 4946.JPG",
+      "raw/color/Blueberry___healthy/352f6ab6-4e31-4c70-8ef3-12f370406f46___RS_HL 5357.JPG",
+      "raw/color/Blueberry___healthy/39460afe-1fd6-4713-8e76-7f64e3339577___RS_HL 0376.JPG"
+    ],
+    "Cherry_(including_sour)___healthy": [
+      "raw/color/Cherry_(including_sour)___healthy/3497869b-8eef-41c9-86fc-7a3bbbdd29d5___JR_HL 9551.JPG",
+      "raw/color/Cherry_(including_sour)___healthy/1958f859-69e4-4360-be0f-13e5be717a2d___JR_HL 4202.JPG",
+      "raw/color/Cherry_(including_sour)___healthy/788d7aee-82f5-48ec-9d4a-3d10e730d302___JR_HL 9520.JPG",
+      "raw/color/Cherry_(including_sour)___healthy/68a06d43-ca39-431a-bd8b-d7b6e716d734___JR_HL 9522.JPG",
+      "raw/color/Cherry_(including_sour)___healthy/0a0bd696-c093-47ef-866b-7f5a40af3edb___JR_HL 3952.JPG"
+    ],
+    "Grape___Black_rot": [
+      "raw/color/Grape___Black_rot/1596dd33-4e8c-4e1f-8b9e-1894f2dbb1d6___FAM_B.Rot 0353.JPG",
+      "raw/color/Grape___Black_rot/35b05f58-cb96-4d85-b5b7-9c03c84862b3___FAM_B.Rot 0351.JPG",
+      "raw/color/Grape___Black_rot/4b0efd47-1736-40e8-844f-077a0cf12294___FAM_B.Rot 5104.JPG",
+      "raw/color/Grape___Black_rot/8b250da7-5a16-406d-9a95-62a997bbfd21___FAM_B.Rot 3091.JPG",
+      "raw/color/Grape___Black_rot/4d8e130b-809c-4f17-b724-83463c8fbbab___FAM_B.Rot 3092.JPG"
+    ],
+    "Grape___Esca_(Black_Measles)": [
+      "raw/color/Grape___Esca_(Black_Measles)/6859994c-de46-4b2a-9efd-9ae52f56f1c7___FAM_B.Msls 0972.JPG",
+      "raw/color/Grape___Esca_(Black_Measles)/4effdd16-063e-44c4-9d2a-95246e06ab03___FAM_B.Msls 3821.JPG",
+      "raw/color/Grape___Esca_(Black_Measles)/15186e0b-3360-4bfa-b84b-3018f735932b___FAM_B.Msls 1835.JPG",
+      "raw/color/Grape___Esca_(Black_Measles)/38193d6c-eaf2-4225-b4f6-6942295fd207___FAM_B.Msls 1048.JPG",
+      "raw/color/Grape___Esca_(Black_Measles)/43027815-9e9b-4e83-9b40-e5bec1b1d83e___FAM_B.Msls 1138.JPG"
+    ],
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": [
+      "raw/color/Grape___Leaf_blight_(Isariopsis_Leaf_Spot)/7231252d-783a-4fd9-87d1-f1867b5f74c7___FAM_L.Blight 1443.JPG",
+      "raw/color/Grape___Leaf_blight_(Isariopsis_Leaf_Spot)/a806930f-9bee-4c5b-b354-bbfb2b633790___FAM_L.Blight 3666.JPG"
+    ],
+    "Orange___Haunglongbing_(Citrus_greening)": [
+      "raw/color/Orange___Haunglongbing_(Citrus_greening)/5ef72d04-8c68-4251-9337-020c7fab2e2a___CREC_HLB 7518.JPG",
+      "raw/color/Orange___Haunglongbing_(Citrus_greening)/2f4b68bc-0efc-4dae-88e2-cb4499bd033b___CREC_HLB 7215.JPG",
+      "raw/color/Orange___Haunglongbing_(Citrus_greening)/67c00966-9be7-4fea-a944-9e936837e3de___CREC_HLB 4766.JPG",
+      "raw/color/Orange___Haunglongbing_(Citrus_greening)/0d415a82-67f2-42ee-bb24-0a5f436ea093___CREC_HLB 5056.JPG",
+      "raw/color/Orange___Haunglongbing_(Citrus_greening)/0857104e-fafa-44ab-9ed8-4529a8be31b2___CREC_HLB 7092.JPG"
+    ],
+    "Peach___Bacterial_spot": [
+      "raw/color/Peach___Bacterial_spot/3de10f60-66e3-4b6e-b320-09fd21b5897b___Rut._Bact.S 1283.JPG",
+      "raw/color/Peach___Bacterial_spot/33b013fd-0c6b-49e4-9784-36a68fbec3a2___Rutg._Bact.S 2171.JPG",
+      "raw/color/Peach___Bacterial_spot/1cbefa19-a55a-46a5-9de5-22b6522084ad___Rutg._Bact.S 2170.JPG",
+      "raw/color/Peach___Bacterial_spot/7575b08d-7204-493a-b30f-2b3b1d063e7a___Rutg._Bact.S 1258.JPG",
+      "raw/color/Peach___Bacterial_spot/11a1967c-4cc4-4b11-9fa0-04f4a2f0a952___Rut._Bact.S 3495.JPG"
+    ],
+    "Pepper,_bell___Bacterial_spot": [
+      "raw/color/Pepper,_bell___Bacterial_spot/3f365db3-6af8-4113-97f1-1c8771cab676___NREC_B.Spot 1789.JPG",
+      "raw/color/Pepper,_bell___Bacterial_spot/260e0075-466d-4aa2-8ad6-825cce898cdb___JR_B.Spot 9065.JPG",
+      "raw/color/Pepper,_bell___Bacterial_spot/21f7119e-d926-4be3-9ace-d6b26b280e64___JR_B.Spot 8837.JPG",
+      "raw/color/Pepper,_bell___Bacterial_spot/35ef7246-60e5-4bcc-bc1f-020eac1eacc2___JR_B.Spot 3298.JPG",
+      "raw/color/Pepper,_bell___Bacterial_spot/2254cc78-9169-4f14-9ab9-d9d3949a5f69___JR_B.Spot 3295.JPG"
+    ],
+    "Pepper,_bell___healthy": [
+      "raw/color/Pepper,_bell___healthy/06ae69f3-53f7-4ad8-b6b0-185dd26b2fc0___JR_HL 7971.JPG",
+      "raw/color/Pepper,_bell___healthy/238821ef-0422-4edf-a574-d3df77b42ac5___JR_HL 5835.JPG",
+      "raw/color/Pepper,_bell___healthy/08c9ab27-c1a4-4ccd-a179-ca6e2fa05d78___JR_HL 8769.JPG",
+      "raw/color/Pepper,_bell___healthy/4afa2688-a33f-4adf-a0f5-18f9c5e7e848___JR_HL 8714.JPG",
+      "raw/color/Pepper,_bell___healthy/1bfbdcd9-68ae-4676-9693-5f02fd310860___JR_HL 8715.JPG"
+    ],
+    "Potato___Early_blight": [
+      "raw/color/Potato___Early_blight/3b1e3161-b02e-4aa0-a490-8a50c242d10e___RS_Early.B 8553.JPG",
+      "raw/color/Potato___Early_blight/41f4502c-34aa-45a5-b593-7191f7a62f96___RS_Early.B 8774.JPG",
+      "raw/color/Potato___Early_blight/72f7fa2c-974f-42af-99c3-fd4739d64050___RS_Early.B 8772.JPG",
+      "raw/color/Potato___Early_blight/04c8e6b9-7710-4cdd-b259-2d78b15d1036___RS_Early.B 7066.JPG"
+    ],
+    "Potato___Late_blight": [
+      "raw/color/Potato___Late_blight/3f6bce87-fb66-44fb-8e76-e282af4869b9___RS_LB 3013.JPG",
+      "raw/color/Potato___Late_blight/90c2a92c-9e38-49a3-aefe-e1805fe64537___RS_LB 3016.JPG",
+      "raw/color/Potato___Late_blight/5d392db5-bf54-41f4-b76b-e3935dfe0154___RS_LB 3133.JPG",
+      "raw/color/Potato___Late_blight/2c1218c8-eaea-4f5a-be4b-34e34a705063___RS_LB 2530.JPG",
+      "raw/color/Potato___Late_blight/9009c86e-1205-4694-b0bb-ef7cf78dd104___RS_LB 3995.JPG"
+    ],
+    "Soybean___healthy": [
+      "raw/color/Soybean___healthy/00f41aaf-1926-4b9d-9101-0bd4e2a3e332___RS_HL 6282.JPG",
+      "raw/color/Soybean___healthy/40af0073-1485-451d-9fcc-4a2129dd56eb___RS_HL 6278.JPG",
+      "raw/color/Soybean___healthy/057ec0ba-530a-4ca0-a51a-c42d531a159d___RS_HL 6234.JPG",
+      "raw/color/Soybean___healthy/3ace5273-a046-484d-849c-d6efa230391d___RS_HL 6231.JPG",
+      "raw/color/Soybean___healthy/643c151d-1418-4a45-80d8-8630798d7f53___RS_HL 4456.JPG"
+    ],
+    "Strawberry___healthy": [
+      "raw/color/Strawberry___healthy/08dd3504-4ea2-4afb-89ac-c666f3016b94___RS_HL 4619.JPG"
+    ],
+    "Tomato___Bacterial_spot": [
+      "raw/color/Tomato___Bacterial_spot/4523ca34-56f9-467b-9194-a297cf47e09a___GCREC_Bact.Sp 3854.JPG",
+      "raw/color/Tomato___Bacterial_spot/5bb01712-dec5-40e7-8ceb-a2836ffab201___GCREC_Bact.Sp 3851.JPG",
+      "raw/color/Tomato___Bacterial_spot/84397079-5839-431e-97d1-9dfc144f1fff___UF.GRC_BS_Lab Leaf 0486.JPG",
+      "raw/color/Tomato___Bacterial_spot/08b479e4-0063-41e5-b85d-279b9aedd38f___UF.GRC_BS_Lab Leaf 0485.JPG",
+      "raw/color/Tomato___Bacterial_spot/1657e79d-9172-4170-aa17-56714f2ad03b___UF.GRC_BS_Lab Leaf 9145.JPG"
+    ],
+    "Tomato___Early_blight": [
+      "raw/color/Tomato___Early_blight/5e10503d-8b4e-4215-9128-b92b48fce53d___RS_Erly.B 7559.JPG",
+      "raw/color/Tomato___Early_blight/25b96058-36c9-4213-bb16-088e76cb30b1___RS_Erly.B 9417.JPG",
+      "raw/color/Tomato___Early_blight/a2b13360-65ce-4302-8bec-50bdc1b9789d___RS_Erly.B 9446.JPG",
+      "raw/color/Tomato___Early_blight/1c057b5e-9ad7-4d51-b407-c60637005a13___RS_Erly.B 7594.JPG",
+      "raw/color/Tomato___Early_blight/79c34498-d83f-4afd-a339-074b4dbb20bd___RS_Erly.B 8450.JPG"
+    ],
+    "Tomato___Leaf_Mold": [
+      "raw/color/Tomato___Leaf_Mold/abc565cd-fe1c-4839-ad1f-5721d4506a2c___Crnl_L.Mold 9082.JPG",
+      "raw/color/Tomato___Leaf_Mold/35343df4-2017-47f9-a5ef-d08bd52dfd7c___Crnl_L.Mold 8827.JPG",
+      "raw/color/Tomato___Leaf_Mold/158d72b9-7f14-4466-9b20-13909636294f___Crnl_L.Mold 8829.JPG",
+      "raw/color/Tomato___Leaf_Mold/924b52ad-82dd-4562-94b6-5a5a9e41e81c___Crnl_L.Mold 9110.JPG",
+      "raw/color/Tomato___Leaf_Mold/29e4f2d6-7cbe-4f7e-84cd-a1f57957a35e___Crnl_L.Mold 6569.JPG"
+    ],
+    "Tomato___Spider_mites Two-spotted_spider_mite": [
+      "raw/color/Tomato___Spider_mites Two-spotted_spider_mite/33f539bd-6537-4a8f-93da-8988cb092c56___Com.G_SpM_FL 1258.JPG",
+      "raw/color/Tomato___Spider_mites Two-spotted_spider_mite/4cf2d9a3-ae18-426a-a455-526aed2167a0___Com.G_SpM_FL 1260.JPG",
+      "raw/color/Tomato___Spider_mites Two-spotted_spider_mite/0247236f-c1ae-4b3f-92b3-9077fe5cb3c3___Com.G_SpM_FL 8505.JPG",
+      "raw/color/Tomato___Spider_mites Two-spotted_spider_mite/6f1c964b-e83a-4569-b700-d79b98a5e64c___Com.G_SpM_FL 1703.JPG",
+      "raw/color/Tomato___Spider_mites Two-spotted_spider_mite/1075cc73-3ea9-47c1-a92d-98cda4b222b7___Com.G_SpM_FL 9467.JPG"
+    ]
+  },
+  "epoch_logs": [
+    {
+      "epoch": 1,
+      "train_loss": 2.392879,
+      "val_loss": 1.774907,
+      "epoch_seconds": 3.51
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.529848,
+      "val_loss": 1.35326,
+      "epoch_seconds": 7.07
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.323813,
+      "val_loss": 1.415919,
+      "epoch_seconds": 10.67
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.25509,
+      "val_loss": 1.230745,
+      "epoch_seconds": 14.19
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.136318,
+      "val_loss": 1.144644,
+      "epoch_seconds": 17.75
+    },
+    {
+      "epoch": 6,
+      "train_loss": 1.045855,
+      "val_loss": 1.242089,
+      "epoch_seconds": 21.31
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.980303,
+      "val_loss": 1.083608,
+      "epoch_seconds": 25.44
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.943542,
+      "val_loss": 1.178083,
+      "epoch_seconds": 29.02
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.89021,
+      "val_loss": 1.188535,
+      "epoch_seconds": 32.63
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.831212,
+      "val_loss": 1.020292,
+      "epoch_seconds": 36.16
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.780681,
+      "val_loss": 0.989756,
+      "epoch_seconds": 39.64
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.73584,
+      "val_loss": 1.005387,
+      "epoch_seconds": 43.22
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.709221,
+      "val_loss": 0.969787,
+      "epoch_seconds": 46.86
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.690805,
+      "val_loss": 1.050535,
+      "epoch_seconds": 50.5
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.617763,
+      "val_loss": 0.978886,
+      "epoch_seconds": 54.12
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.563487,
+      "val_loss": 0.99615,
+      "epoch_seconds": 57.75
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.574344,
+      "val_loss": 0.970957,
+      "epoch_seconds": 61.42
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.561661,
+      "val_loss": 1.017448,
+      "epoch_seconds": 65.12
+    }
+  ],
+  "note": "1-D representation is a physically justified intensity cross-section along the horizontal axis (Handout \u00a74), not an arbitrary re-encoding. Validation metrics only; test frozen until results freeze 13 Nov 2026."
+}

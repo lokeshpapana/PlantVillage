@@ -1,0 +1,5 @@
+model,val_accuracy,val_macro_f1,val_macro_recall,val_macro_precision,fusion_weight,n_val
+image_model_reference_cap50,0.9316,0.9311,0.9315,0.9322,,746
+profile_cnn_cap50,0.7064,0.7058,0.7069,0.7278,,746
+hsv_lbp_rf_baseline_cap50,0.9102,0.908,0.9094,0.9112,,746
+fusion_profile+image_cap50,0.9316,0.9311,0.9315,0.9322,0.0,746
