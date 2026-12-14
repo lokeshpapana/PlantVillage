@@ -1,0 +1,105 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plantvillage-classifier"
+version = "1.0.0"
+description = "Rigorous deep learning system for plant disease classification with leak-free protocol"
+readme = "README_NEW.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Team 15", email = "team15@example.com"}
+]
+keywords = ["deep-learning", "plant-disease", "image-classification", "pytorch", "computer-vision"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+
+dependencies = [
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+    "numpy>=2.4.0",
+    "pandas>=3.0.0",
+    "scikit-learn>=1.9.0",
+    "scipy>=1.18.0",
+    "matplotlib>=3.11.0",
+    "pillow>=12.0.0",
+    "plotly>=5.18.0",
+    "streamlit>=1.31.0",
+    "pyyaml>=6.0.0",
+    "pydantic>=2.6.0",
+    "psutil>=7.2.0",
+    "python-docx>=1.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "black>=24.1.0",
+    "flake8>=7.0.0",
+    "mypy>=1.8.0",
+    "isort>=5.13.0",
+]
+docs = [
+    "sphinx>=7.2.0",
+    "sphinx-rtd-theme>=2.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/plantvillage-classifier"
+Documentation = "https://github.com/yourusername/plantvillage-classifier#readme"
+Repository = "https://github.com/yourusername/plantvillage-classifier"
+Issues = "https://github.com/yourusername/plantvillage-classifier/issues"
+
+[project.scripts]
+plantvillage-train = "pipeline.run_pipeline:main"
+plantvillage-dashboard = "dashboard.app:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "dashboard*", "pipeline*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = "-v --cov=src --cov-report=html --cov-report=term-missing"

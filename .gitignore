@@ -1,43 +1,88 @@
-# ====================================================================
-# Git Ignore Configuration - Team 15 (Card B3, 22AIE304 Deep Learning)
-# ====================================================================
-
-# Raw PlantVillage image dataset (nested git repository, 54,305 images, 850 MB)
-PlantVillage-Dataset/
-
-# Pre-modification timestamped backups
-backups/
-
-# Redundant mirror of accepted Week 1/2 submission
-uploading_files/
-
-# Python bytecode and caches
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
 
-# Virtual environments
-.venv/
+# Virtual Environment
 venv/
 ENV/
 env/
 
-# IDE and OS metadata
+# IDEs
 .vscode/
 .idea/
-.cursor/
+*.swp
+*.swo
+*~
+
+# Project specific - exclude old files
+backups/
+Release_Bundle_RevD1/
+Team15_B3_Week1_Week2_Submission/
+FINAL_SUBMISSION/
+
+# Results and outputs (keep structure, ignore contents)
+results/*.pt
+results/*.npz
+results/*.png
+reports/*.pdf
+reports/*.docx
+
+# Documents to exclude (project-specific, not needed in repo)
+*Final_Report*.md
+*Final_Report*.pdf
+*Final_Report*.docx
+*Proposal*.docx
+*ReadinessNote*.docx
+*SUBMISSION*.md
+*DELIVERABLES*.md
+*EXECUTION_STATUS*.md
+*VERIFICATION*.md
+*AUDIT*.md
+*Checklist*.md
+*Manifest*.csv
+*runlog*.csv
+Team15*.md
+team15.zip
+*.zip
+
+# Legacy scripts (keep only refactored versions)
+run_b3_reference_fit.py
+baseline_rf.py
+profile_cnn.py
+evaluate_test.py
+fusion_compare.py
+reference_run.py
+train_remaining.py
+update_reports.py
+fill_section7.py
+build_final_report_doc.py
+b3_*.py
+b3_*.csv
+b3_*.json
+runtime_projection.py
+storage_report.txt
+environment_info.json
+
+# Temporary files
+*.log
+*.tmp
 .DS_Store
 Thumbs.db
-desktop.ini
-
-# Editor / scratch backup files
-*.bak
-*.bak2
-*.orig
-scratch/
-test.pdf
-
-# Submission zip archive and external post-freeze manifest
-team15.zip
-TEAM15_SUBMISSION_MANIFEST.md

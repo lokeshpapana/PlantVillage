@@ -1,0 +1,80 @@
+# PlantVillage Classifier Pipeline Configuration
+
+data:
+  root: "PlantVillage-Dataset"
+  split_csv: "Team15_B3_Week1_Week2_Submission/T15_B3_cap50.csv"
+  image_size: 128
+  num_classes: 19
+  batch_size: 32
+  num_workers: 0
+
+training:
+  seed: 22
+  max_epochs: 30
+  wall_limit_minutes: 30
+  early_stop_patience: 5
+  learning_rate: 0.001
+  weight_decay: 0.0
+  optimizer: "adam"
+
+models:
+  - name: "reference_cap50"
+    type: "mobilenetv2"
+    cap: 50
+    attention: false
+    description: "MobileNetV2 frozen backbone + trained head"
+  
+  - name: "image_cap10"
+    type: "mobilenetv2"
+    cap: 10
+    attention: false
+    description: "Data efficiency: 20 images per class"
+  
+  - name: "image_cap25"
+    type: "mobilenetv2"
+    cap: 25
+    attention: false
+    description: "Data efficiency: 50 images per class"
+  
+  - name: "image_cap50_cbam"
+    type: "mobilenetv2"
+    cap: 50
+    attention: true
+    description: "MobileNetV2 with CBAM attention module"
+  
+  - name: "profile_cnn"
+    type: "profile_cnn"
+    cap: 50
+    description: "1-D Profile CNN on horizontal intensity profiles"
+  
+  - name: "hsv_lbp_rf_baseline"
+    type: "random_forest"
+    cap: 50
+    n_estimators: 200
+    description: "HSV histogram + LBP texture features with Random Forest"
+
+evaluation:
+  bootstrap_draws: 1000
+  confidence_level: 0.95
+  recall_threshold: 0.70
+  save_predictions: true
+  save_confusion_matrices: true
+
+output:
+  results_dir: "results"
+  reports_dir: "reports"
+  dashboard_port: 8501
+  checkpoint_format: "{model_name}_best_ckpt.pt"
+  metrics_format: "{model_name}_metrics.json"
+
+pipeline:
+  stages:
+    - data_prep
+    - train_models
+    - evaluate
+    - bootstrap
+    - report
+  
+  resume_from_checkpoint: true
+  skip_completed_stages: true
+  verbose: true
