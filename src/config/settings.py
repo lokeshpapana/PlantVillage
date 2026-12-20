@@ -11,32 +11,50 @@ class DataSettings:
     """Data-related configuration."""
     data_root: str = "PlantVillage-Dataset"
     split_csv: str = "Team15_B3_Week1_Week2_Submission/T15_B3_cap50.csv"
-    image_size: int = 128
+    image_size: tuple[int, int] = (224, 224)
     num_classes: int = 19
     batch_size: int = 32
     num_workers: int = 0
+
+    def __post_init__(self) -> None:
+        if isinstance(self.image_size, int):
+            self.image_size = (self.image_size, self.image_size)
+        else:
+            self.image_size = tuple(self.image_size)
+        if len(self.image_size) != 2 or not 1 <= self.num_classes <= 50:
+            raise ValueError("invalid data settings")
 
 
 @dataclass
 class TrainingSettings:
     """Training hyperparameters."""
-    seed: int = 22
+    seed: int = 42
     max_epochs: int = 30
     wall_limit_minutes: int = 30
     early_stop_patience: int = 5
     learning_rate: float = 0.001
+    batch_size: int = 32
     weight_decay: float = 0.0
     optimizer: str = "adam"
+
+    def __post_init__(self) -> None:
+        if self.seed < 0 or self.max_epochs <= 0 or self.batch_size <= 0 or self.learning_rate <= 0:
+            raise ValueError("training values must be positive")
 
 
 @dataclass
 class ModelConfig:
     """Single model configuration."""
     name: str
-    type: str
-    cap: int
+    type: str = "mobilenetv2"
+    cap: int = 50
     attention: bool = False
     n_estimators: Optional[int] = None
+    enabled: bool = True
+
+    def __post_init__(self) -> None:
+        if self.type not in {"mobilenetv2", "profile_cnn", "random_forest", "rf_baseline"}:
+            raise ValueError("invalid model type")
 
 
 @dataclass
@@ -51,6 +69,12 @@ class ModelSettings:
         ModelConfig(name="hsv_lbp_rf_baseline", type="random_forest", cap=50, n_estimators=200),
     ])
 
+    def get_model(self, name: str) -> Optional[ModelConfig]:
+        return next((model for model in self.models if model.name == name), None)
+
+    def get_enabled_models(self) -> List[ModelConfig]:
+        return [model for model in self.models if model.enabled]
+
 
 @dataclass
 class EvaluationSettings:
@@ -58,6 +82,10 @@ class EvaluationSettings:
     bootstrap_draws: int = 1000
     confidence_level: float = 0.95
     recall_threshold: float = 0.70
+
+    def __post_init__(self) -> None:
+        if not 0 < self.confidence_level < 1:
+            raise ValueError("confidence_level must be between 0 and 1")
 
 
 @dataclass
@@ -71,19 +99,28 @@ class OutputSettings:
 class Config:
     """Main configuration class."""
     
-    def __init__(self, config_file: Optional[Path] = None):
+    def __init__(self, config_file: Optional[Path] = None, **sections):
         """Initialize configuration from file or defaults."""
         self.data = DataSettings()
         self.training = TrainingSettings()
         self.models = ModelSettings()
         self.evaluation = EvaluationSettings()
         self.output = OutputSettings()
+
+        classes = {"data": DataSettings, "training": TrainingSettings, "models": ModelSettings, "evaluation": EvaluationSettings, "output": OutputSettings}
+        for name, value in sections.items():
+            if name in classes:
+                setattr(self, name, value if isinstance(value, classes[name]) else classes[name](**value))
         
         if config_file and config_file.exists():
             self.load_from_yaml(config_file)
         
         # Override with environment variables
         self._load_from_env()
+
+    @classmethod
+    def model_validate(cls, data: dict) -> "Config":
+        return cls(**{key: value for key, value in data.items() if key in {"data", "training", "models", "evaluation", "output"}})
     
     def load_from_yaml(self, config_file: Path):
         """Load configuration from YAML file."""
@@ -127,3 +164,12 @@ class Config:
         }
         with open(output_file, 'w') as f:
             yaml.dump(config_dict, f, default_flow_style=False)
+
+    def ensure_directories(self) -> None:
+        """Create the configured output directories if they do not exist."""
+        Path(self.output.results_dir).mkdir(parents=True, exist_ok=True)
+        Path(self.output.reports_dir).mkdir(parents=True, exist_ok=True)
+
+
+def load_config(config_file: Path) -> Config:
+    return Config(config_file if config_file.exists() else None)

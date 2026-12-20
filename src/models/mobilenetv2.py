@@ -14,6 +14,21 @@ import torch.nn as nn
 from torchvision.models import mobilenet_v2, MobileNet_V2_Weights
 
 
+def _load_backbone(pretrained: bool):
+    """Load ImageNet weights when available, otherwise keep the model usable offline."""
+    if not pretrained:
+        return mobilenet_v2(weights=None)
+    try:
+        return mobilenet_v2(weights=MobileNet_V2_Weights.IMAGENET1K_V1)
+    except (OSError, RuntimeError, ValueError) as exc:
+        # Model construction should not fail just because a cache is read-only or
+        # the machine has no network access. Training can still proceed from a
+        # random initialization, and callers can log the fallback if desired.
+        import warnings
+        warnings.warn(f"Pretrained MobileNetV2 unavailable; using random weights: {exc}", RuntimeWarning)
+        return mobilenet_v2(weights=None)
+
+
 class MobileNetV2Classifier(nn.Module):
     """MobileNetV2-based image classifier with frozen backbone.
 
@@ -53,11 +68,7 @@ class MobileNetV2Classifier(nn.Module):
         self.num_classes = num_classes
 
         # Load pretrained MobileNetV2
-        if pretrained:
-            weights = MobileNet_V2_Weights.IMAGENET1K_V1
-            backbone = mobilenet_v2(weights=weights)
-        else:
-            backbone = mobilenet_v2(weights=None)
+        backbone = _load_backbone(pretrained)
 
         # Extract features (remove classifier)
         self.backbone = backbone.features
@@ -74,10 +85,10 @@ class MobileNetV2Classifier(nn.Module):
         # Custom classifier head
         self.classifier = nn.Sequential(
             nn.Dropout(p=dropout_rate),
-            nn.Linear(last_conv_out_channels, 512),
+            nn.Linear(last_conv_out_channels, 256),
             nn.ReLU(inplace=True),
             nn.Dropout(p=dropout_rate),
-            nn.Linear(512, num_classes),
+            nn.Linear(256, num_classes),
         )
 
         # Initialize classifier weights
@@ -268,11 +279,7 @@ class MobileNetV2_CBAM(nn.Module):
         self.num_classes = num_classes
 
         # Load pretrained MobileNetV2
-        if pretrained:
-            weights = MobileNet_V2_Weights.IMAGENET1K_V1
-            backbone = mobilenet_v2(weights=weights)
-        else:
-            backbone = mobilenet_v2(weights=None)
+        backbone = _load_backbone(pretrained)
 
         # Get feature layers
         self.backbone = backbone.features
@@ -283,18 +290,16 @@ class MobileNetV2_CBAM(nn.Module):
         # CBAM after specific bottleneck blocks
         # MobileNetV2 has 19 blocks (0-18)
         if attention_position == "late":
-            # Add attention after last few blocks
+            # MobileNetV2 feature-layer outputs are 160, 160, 160, 320, 1280
+            # for layers 14 through 18 respectively.
             self.cbam_blocks = nn.ModuleList([
-                CBAM(160) for _ in range(3)  # blocks 13-15
-            ] + [
-                CBAM(320) for _ in range(2)  # blocks 16-17
-            ])
-            self.cbam_indices = [13, 14, 15, 16, 17]
+                CBAM(160) for _ in range(3)
+            ] + [CBAM(320), CBAM(1280)])
+            self.cbam_indices = [14, 15, 16, 17, 18]
         elif attention_position == "early":
             # Add attention after early blocks
             self.cbam_blocks = nn.ModuleList([
-                CBAM(24) for _ in range(2) +  # blocks 3-4
-                CBAM(32) for _ in range(3)    # blocks 5-7
+                CBAM(24), CBAM(24), CBAM(32), CBAM(32), CBAM(32)
             ])
             self.cbam_indices = [3, 4, 5, 6, 7]
         else:
@@ -305,10 +310,10 @@ class MobileNetV2_CBAM(nn.Module):
         # Classifier head
         self.classifier = nn.Sequential(
             nn.Dropout(p=dropout_rate),
-            nn.Linear(1280, 512),
+            nn.Linear(1280, 256),
             nn.ReLU(inplace=True),
             nn.Dropout(p=dropout_rate),
-            nn.Linear(512, num_classes),
+            nn.Linear(256, num_classes),
         )
 
         self._initialize_weights()
