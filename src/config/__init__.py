@@ -7,6 +7,7 @@ from .settings import (
     ModelSettings,
     EvaluationSettings,
     OutputSettings,
+    load_config,
 )
 
 __all__ = [
@@ -17,4 +18,5 @@ __all__ = [
     'ModelSettings',
     'EvaluationSettings',
     'OutputSettings',
+    'load_config',
 ]

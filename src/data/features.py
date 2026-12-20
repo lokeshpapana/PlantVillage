@@ -33,15 +33,21 @@ def extract_hsv_histogram(
         >>> features = extract_hsv_histogram(image)
         >>> print(f"HSV features: {features.shape}")
     """
-    from cv2 import cvtColor, COLOR_RGB2HSV
-
-    # Convert RGB to HSV
-    hsv = cvtColor(image, COLOR_RGB2HSV)
+    # OpenCV is faster when installed, but it is optional for the classical
+    # baseline. PIL provides a dependency-light fallback with the same channel
+    # ordering and 8-bit range.
+    try:
+        from cv2 import cvtColor, COLOR_RGB2HSV
+        hsv = cvtColor(image, COLOR_RGB2HSV)
+        ranges = ((0, 180), (0, 256), (0, 256))
+    except ImportError:
+        hsv = np.asarray(Image.fromarray(np.asarray(image, dtype=np.uint8), mode="RGB").convert("HSV"))
+        ranges = ((0, 256), (0, 256), (0, 256))
 
     # Compute histogram for each channel
-    h_hist = np.bincount(hsv[:, :, 0].flatten() // (180 // bins[0]), minlength=bins[0])
-    s_hist = np.bincount(hsv[:, :, 1].flatten() // (256 // bins[1]), minlength=bins[1])
-    v_hist = np.bincount(hsv[:, :, 2].flatten() // (256 // bins[2]), minlength=bins[2])
+    h_hist, _ = np.histogram(hsv[:, :, 0], bins=bins[0], range=ranges[0])
+    s_hist, _ = np.histogram(hsv[:, :, 1], bins=bins[1], range=ranges[1])
+    v_hist, _ = np.histogram(hsv[:, :, 2], bins=bins[2], range=ranges[2])
 
     # Concatenate histograms
     features = np.concatenate([h_hist, s_hist, v_hist]).astype(np.float32)
